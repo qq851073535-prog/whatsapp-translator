@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#075e54">
+  <meta name="description" content="保留 WhatsApp 外语原文，并在下方显示简体中文或其他语言译文。">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <title>WhatsApp 翻译助手</title>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div class="brand-icon" aria-hidden="true">文</div>
+      <div>
+        <h1>WhatsApp 翻译助手</h1>
+        <p>保留原文 · 下方显示译文 · 一键复制</p>
+      </div>
+    </header>
+
+    <section class="panel">
+      <div class="section-head">
+        <label for="sourceText">收到的 WhatsApp 消息</label>
+        <div class="head-actions"><button class="small-button" id="pasteBtn" type="button">粘贴</button><button class="small-button" id="clearBtn" type="button">清除</button></div>
+      </div>
+      <textarea id="sourceText" rows="6" placeholder="在 WhatsApp 长按外语消息并复制，然后回到这里粘贴……"></textarea>
+      <div class="hint">iPhone 不允许普通网页直接读取 WhatsApp 聊天内容，请先复制消息。</div>
+    </section>
+
+    <section class="panel controls">
+      <label for="targetLang">翻译成</label>
+      <select id="targetLang">
+        <option value="zh-CN" selected>简体中文（默认）</option>
+        <option value="zh-TW">繁體中文（台灣）</option>
+        <option value="en">English</option>
+        <option value="ja">日本語</option>
+        <option value="ko">한국어</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+        <option value="es">Español</option>
+        <option value="pt">Português</option>
+        <option value="it">Italiano</option>
+        <option value="th">ไทย</option>
+        <option value="vi">Tiếng Việt</option>
+        <option value="id">Bahasa Indonesia</option>
+        <option value="ms">Bahasa Melayu</option>
+        <option value="ar">العربية</option>
+        <option value="ru">Русский</option>
+        <option value="hi">हिन्दी</option>
+        <option value="tr">Türkçe</option>
+      </select>
+      <button id="translateBtn" class="primary" type="button">立即翻译 <span aria-hidden="true">↗</span></button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel result-panel">
+      <div class="section-head">
+        <h2>原文与翻译</h2>
+        <button class="small-button" id="copyBtn" type="button" disabled>复制译文</button>
+      </div>
+      <div class="translation-stack">
+        <div class="language-tag">原文</div>
+        <div id="original" class="result original" aria-live="polite">原文会保留在这里。</div>
+        <div class="language-tag translated-tag">简体中文译文</div>
+        <div id="result" class="result empty" aria-live="polite">译文会显示在原文下方。</div>
+      </div>
+    </section>
+
+    <footer>
+      <p>V2.0 · 翻译由 MyMemory 公共服务提供，需要联网；免费服务可能有使用量限制。</p>
+      <p>请勿粘贴密码、验证码或其他敏感资料。翻译文本会发送至第三方服务处理。</p>
+    </footer>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>
